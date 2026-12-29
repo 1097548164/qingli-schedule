@@ -1,0 +1,70 @@
+name: 云端自动打包安卓 APK
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 配置 Java 17 (Gradle 构建环境)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: 准备前端静态资源目录 (www)
+        run: |
+          mkdir -p www
+          cp index.html styles.css manifest.json sw.js www/
+          cp -r js icons www/
+
+      - name: 安装 Capacitor 依赖
+        run: npm install --no-audit --no-fund
+
+      - name: 生成 Android 工程并同步网页资源
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: 替换为「清历课表」专属桌面图标
+        run: |
+          for dir in android/app/src/main/res/mipmap-*; do
+            if [ -d "$dir" ]; then
+              cp icons/icon-192.png "$dir/ic_launcher.png"
+              cp icons/icon-192.png "$dir/ic_launcher_round.png"
+              cp icons/icon-192.png "$dir/ic_launcher_foreground.png"
+            fi
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+
+      - name: 编译安卓 APK 安装包
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: 整理并重命名 APK
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release-apk/清历课表-Android.apk"
+
+      - name: 上传 APK 供网页直接下载
+        uses: actions/upload-artifact@v4
+        with:
+          name: 清历课表-Android-APK
+          path: release-apk/清历课表-Android.apk
+          retention-days: 90

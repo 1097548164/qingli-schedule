@@ -1,0 +1,11 @@
+{
+  "appId": "com.qingli.schedule",
+  "appName": "清历课表",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

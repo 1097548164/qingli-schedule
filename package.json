@@ -1,0 +1,13 @@
+{
+  "name": "qingli-course-schedule",
+  "version": "1.0.0",
+  "description": "清历课表 · 多学制智能周课表（支持学期内穿插寒暑假、单日独立编辑、PWA 与安卓 APK）",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

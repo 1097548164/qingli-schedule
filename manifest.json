@@ -1,0 +1,26 @@
+{
+  "name": "清历课表 · 多学制智能周课表",
+  "short_name": "清历课表",
+  "description": "支持三学期制与学期内穿插寒暑假的智能周课表，支持单日独立编辑、考试提醒与自定义背景",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0d9488",
+  "background_color": "#f1f5f9",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
